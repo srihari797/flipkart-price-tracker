@@ -85,6 +85,20 @@ def load_index_html():
 def get_dashboard():
     return HTMLResponse(content=load_index_html())
 
+@app.get("/googlee69d03e589fa77c4.html", response_class=HTMLResponse)
+def google_site_verification():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.join(base_dir, "public", "googlee69d03e589fa77c4.html"),
+        os.path.join(os.getcwd(), "public", "googlee69d03e589fa77c4.html"),
+        "/var/task/public/googlee69d03e589fa77c4.html",
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            with open(p, "r", encoding="utf-8") as f:
+                return HTMLResponse(content=f.read(), media_type="text/html")
+    raise HTTPException(status_code=404, detail="Verification file not found")
+
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "service": "Flipkart Price Tracker"}
