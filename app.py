@@ -97,7 +97,11 @@ def google_site_verification():
         if os.path.exists(p):
             with open(p, "r", encoding="utf-8") as f:
                 return HTMLResponse(content=f.read(), media_type="text/html")
-    raise HTTPException(status_code=404, detail="Verification file not found")
+    # Vercel's @vercel/python runtime strips public/ from /var/task
+    return HTMLResponse(
+        content="google-site-verification: googlee69d03e589fa77c4.html",
+        media_type="text/html",
+    )
 
 @app.get("/api/health")
 def health_check():
