@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Query, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional
@@ -102,6 +102,27 @@ def google_site_verification():
         content="google-site-verification: googlee69d03e589fa77c4.html",
         media_type="text/html",
     )
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '  <url>\n'
+        '    <loc>https://flipkart-price-tracker-dun.vercel.app/</loc>\n'
+        '  </url>\n'
+        '</urlset>\n'
+    )
+    return Response(content=xml, media_type="application/xml")
+
+@app.get("/robots.txt")
+def robots_txt():
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Sitemap: https://flipkart-price-tracker-dun.vercel.app/sitemap.xml\n"
+    )
+    return Response(content=body, media_type="text/plain")
 
 @app.get("/api/health")
 def health_check():
