@@ -23,6 +23,10 @@
     <meta name="twitter:description" content="Track Flipkart product prices in real time, view interactive price history charts, and get instant email alerts when prices drop.">
     <meta name="twitter:image" content="https://flipkart-price-tracker-dun.vercel.app/og-image.png">
     <meta name="twitter:image:alt" content="Flipkart Price Tracker & Intelligence Dashboard">
+    <!-- Typography: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -33,11 +37,31 @@
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
                     colors: {
-                        flipkart: {
-                            blue: '#2874f0',
-                            yellow: '#ff9f00',
-                            dark: '#0f172a'
+                        surface: {
+                            base: '#141415',
+                            deep: '#0f0f10',
+                            card: '#19191b',
+                            raised: '#232325',
+                            hover: '#2a2a2d',
+                        },
+                        ink: {
+                            primary: '#ededed',
+                            secondary: '#a1a1a6',
+                            muted: '#85858b',
+                        },
+                        accent: {
+                            DEFAULT: '#2874f0',
+                            hover: '#3b82f6',
+                        },
+                        signal: {
+                            up: '#e5484d',
+                            down: '#4cc38a',
+                            warn: '#d99a2b',
                         }
                     }
                 }
@@ -45,21 +69,43 @@
         }
     </script>
     <style>
+        :root {
+            --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+            --hairline: rgba(237, 237, 237, 0.08);
+            --hairline-strong: rgba(237, 237, 237, 0.14);
+        }
+        body {
+            background-color: #141415;
+            color: #ededed;
+            -webkit-font-smoothing: antialiased;
+        }
+        .surface-card {
+            background-color: #19191b;
+            border: 1px solid var(--hairline);
+        }
+        .surface-panel {
+            background-color: #0f0f10;
+            border: 1px solid var(--hairline);
+        }
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+        .ui-transition {
+            transition: color 150ms var(--ease-ui), background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), opacity 150ms var(--ease-ui), transform 150ms var(--ease-ui);
+        }
+        .btn-press:active {
+            transform: scale(0.98);
+        }
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-            background: #1e293b;
+            background: #141415;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #334155;
+            background: #2f2f33;
             border-radius: 4px;
-        }
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
         }
     </style>
     <!-- Ahrefs Web Analytics -->
@@ -69,69 +115,59 @@
       async
     ></script>
 </head>
-<body class="h-full font-sans bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex flex-col min-h-screen">
+<body class="h-full font-sans bg-surface-base text-ink-primary flex flex-col min-h-screen">
 
     <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-40 glass-card border-b border-slate-800 px-4 lg:px-8 py-3.5 flex flex-wrap gap-4 items-center justify-between">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-bold text-xl">
-                <i class="fa-solid me-0.5">🛒</i>
-            </div>
-            <div>
-                <div class="flex items-center gap-2">
-                    <h1 class="text-xl font-bold tracking-tight text-white">Flipkart Tracker</h1>
-                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Price Engine Active
-                    </span>
+    <header class="sticky top-0 z-40 bg-surface-deep/95 backdrop-blur-sm border-b border-white/[0.08] px-4 lg:px-8 h-16 flex items-center">
+        <div class="max-w-7xl w-full mx-auto flex flex-wrap gap-4 items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-surface-raised border border-white/[0.08] flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.5 5L6.5 9L9.5 6L13.5 11" stroke="#2874f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10.5 11H13.5V8" stroke="#ededed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </div>
-                <p class="text-xs text-slate-400">Search products, track prices & receive instant price drop email alerts</p>
+                <div class="flex items-baseline gap-2.5">
+                    <h1 class="text-base font-semibold tracking-[-0.01em] text-ink-primary leading-none">Flipkart Tracker</h1>
+                    <span class="hidden sm:inline text-xs text-ink-muted">Price history &amp; drop alerts</span>
+                </div>
             </div>
-        </div>
 
-        <!-- Navigation Tabs -->
-        <nav class="flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
-            <button id="tab-search-btn" onclick="switchTab('search')" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center gap-2">
-                <i class="fa-solid fa-magnifying-glass text-xs"></i> Search Flipkart
-            </button>
-            <button id="tab-tracked-btn" onclick="switchTab('tracked')" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2">
-                <i class="fa-solid fa-chart-line text-xs"></i> Tracked Products 
-                <span id="tracked-badge" class="ml-1 px-2 py-0.5 text-xs bg-blue-500/20 text-blue-300 rounded-full font-bold">0</span>
-            </button>
-        </nav>
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-1 bg-surface-card p-1 rounded-lg border border-white/[0.08]" aria-label="Primary">
+                <button id="tab-search-btn" onclick="switchTab('search')" class="px-3.5 h-8 rounded-[6px] text-xs font-medium ui-transition btn-press bg-surface-raised text-ink-primary border border-white/[0.08] flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-[11px] text-ink-secondary"></i>
+                    <span>Search</span>
+                </button>
+                <button id="tab-tracked-btn" onclick="switchTab('tracked')" class="px-3.5 h-8 rounded-[6px] text-xs font-medium ui-transition btn-press text-ink-secondary hover:text-ink-primary border border-transparent flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-[11px] text-ink-muted"></i>
+                    <span>Tracked</span>
+                    <span id="tracked-badge" class="font-mono tabular text-[11px] text-ink-muted">0</span>
+                </button>
+            </nav>
+        </div>
     </header>
 
     <!-- Main Content Area -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-8 space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
 
         <!-- STATS OVERVIEW CARDS -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-xl">
-                    <i class="fa-solid fa-layer-group"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Total Tracked</p>
-                    <h3 id="stat-total-tracked" class="text-2xl font-bold text-white">0</h3>
-                </div>
+            <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-2">
+                <span class="text-xs font-medium text-ink-muted">Total tracked</span>
+                <p id="stat-total-tracked" class="text-[28px] leading-none font-medium text-ink-primary font-mono tabular">0</p>
             </div>
 
-            <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl">
-                    <i class="fa-solid fa-arrow-trend-down"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Price Drops Detected</p>
-                    <h3 id="stat-drops-count" class="text-2xl font-bold text-emerald-400">0 Products</h3>
-                </div>
+            <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-2">
+                <span class="text-xs font-medium text-ink-muted">Below average price</span>
+                <p id="stat-drops-count" class="text-[28px] leading-none font-medium text-signal-down font-mono tabular">0</p>
             </div>
 
-            <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xl">
-                    <i class="fa-solid fa-envelope"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Email Alert System</p>
-                    <h3 class="text-2xl font-bold text-amber-400">24/7 Active</h3>
+            <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-2">
+                <span class="text-xs font-medium text-ink-muted">Alert monitor</span>
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-signal-down"></span>
+                    <p class="text-[20px] leading-none font-medium text-ink-primary">Active</p>
                 </div>
             </div>
         </div>
@@ -139,62 +175,60 @@
         <!-- SEARCH TAB CONTENT -->
         <section id="tab-search" class="space-y-6">
             <!-- Search Control Bar -->
-            <div class="glass-card rounded-2xl p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-search text-blue-400"></i> Find Product on Flipkart
-                </h2>
+            <div class="surface-card rounded-xl p-6 space-y-4">
+                <div class="flex items-baseline justify-between gap-2">
+                    <h2 class="text-base font-medium text-ink-primary">Search Flipkart</h2>
+                    <span class="text-xs text-ink-muted">Live prices in INR</span>
+                </div>
                 <form onsubmit="handleSearch(event)" class="flex flex-col sm:flex-row gap-3">
                     <div class="relative flex-1">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input id="search-input" type="text" placeholder="Enter product name (e.g. iPhone 17, Samsung S24, Sony WH-1000XM5)..." 
-                            class="w-full bg-slate-900 border border-slate-700/70 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-xl pl-11 pr-4 py-3.5 text-white placeholder-slate-500 outline-none transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs"></i>
+                        <input id="search-input" type="text" placeholder="Search a product"
+                            class="w-full h-11 bg-surface-deep border border-white/[0.08] focus:border-accent rounded-lg pl-9 pr-4 text-sm text-ink-primary placeholder-ink-muted outline-none ui-transition">
                     </div>
-                    <button type="submit" id="search-btn" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition-all">
-                        <i class="fa-solid fa-magnifying-glass"></i> Search Products
+                    <button type="submit" id="search-btn" class="h-11 bg-accent hover:bg-accent-hover text-white font-medium text-sm px-5 rounded-lg flex items-center justify-center gap-2 ui-transition btn-press shrink-0">
+                        <span>Search</span>
                     </button>
                 </form>
 
                 <!-- Quick Tags -->
-                <div class="flex items-center gap-2 flex-wrap pt-2">
-                    <span class="text-xs text-slate-400 font-medium">Quick Searches:</span>
-                    <button onclick="quickSearch('iPhone 17')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg transition">iPhone 17</button>
-                    <button onclick="quickSearch('Samsung S24')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg transition">Samsung S24</button>
-                    <button onclick="quickSearch('MacBook Air M2')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg transition">MacBook Air</button>
-                    <button onclick="quickSearch('Sony Headphones')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg transition">Sony Headphones</button>
-                    <button onclick="quickSearch('Nike Shoes')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg transition">Nike Shoes</button>
+                <div class="flex items-center gap-2 flex-wrap pt-1">
+                    <span class="text-xs text-ink-muted mr-1">Suggestions</span>
+                    <button onclick="quickSearch('iPhone 17')" class="px-2.5 h-7 bg-surface-raised hover:bg-surface-hover text-ink-secondary hover:text-ink-primary text-xs rounded-md border border-white/[0.06] ui-transition">iPhone 17</button>
+                    <button onclick="quickSearch('Samsung S24')" class="px-2.5 h-7 bg-surface-raised hover:bg-surface-hover text-ink-secondary hover:text-ink-primary text-xs rounded-md border border-white/[0.06] ui-transition">Samsung S24</button>
+                    <button onclick="quickSearch('MacBook Air M2')" class="px-2.5 h-7 bg-surface-raised hover:bg-surface-hover text-ink-secondary hover:text-ink-primary text-xs rounded-md border border-white/[0.06] ui-transition">MacBook Air</button>
+                    <button onclick="quickSearch('Sony Headphones')" class="px-2.5 h-7 bg-surface-raised hover:bg-surface-hover text-ink-secondary hover:text-ink-primary text-xs rounded-md border border-white/[0.06] ui-transition">Sony Headphones</button>
+                    <button onclick="quickSearch('Nike Shoes')" class="px-2.5 h-7 bg-surface-raised hover:bg-surface-hover text-ink-secondary hover:text-ink-primary text-xs rounded-md border border-white/[0.06] ui-transition">Nike Shoes</button>
                 </div>
             </div>
 
             <!-- Loader State -->
-            <div id="search-loader" class="hidden glass-card rounded-2xl p-12 text-center space-y-4">
-                <div class="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                <p class="text-slate-300 font-medium">Scraping Flipkart live results...</p>
-                <p class="text-xs text-slate-500">Extracting product titles, prices, ratings, and image assets</p>
+            <div id="search-loader" class="hidden surface-card rounded-xl p-12 text-center space-y-3">
+                <div class="w-6 h-6 border-2 border-white/15 border-t-ink-primary rounded-full animate-spin mx-auto"></div>
+                <p class="text-sm text-ink-primary font-medium">Fetching Flipkart listings</p>
+                <p class="text-xs text-ink-muted">Reading titles, prices, ratings, and images</p>
             </div>
 
             <!-- Search Results Grid -->
             <div id="search-results-container">
-                <div class="glass-card rounded-2xl p-12 text-center space-y-3">
-                    <div class="w-16 h-16 bg-slate-800 text-slate-500 rounded-full flex items-center justify-center mx-auto text-2xl">
-                        <i class="fa-solid fa-box-open"></i>
-                    </div>
-                    <h3 class="text-lg font-semibold text-slate-300">No Search Initiated</h3>
-                    <p class="text-slate-400 text-sm max-w-md mx-auto">Type a product query above or click any quick search tag to scrape live products from Flipkart.</p>
+                <div class="surface-card rounded-xl p-12 text-center space-y-2">
+                    <i class="fa-solid fa-magnifying-glass text-ink-muted text-lg mb-1"></i>
+                    <h3 class="text-sm font-medium text-ink-primary">Search for a product to track</h3>
+                    <p class="text-xs text-ink-muted max-w-sm mx-auto">Enter a product name or choose a suggestion above to compare live prices and start tracking history</p>
                 </div>
             </div>
         </section>
 
         <!-- TRACKED PRODUCTS TAB CONTENT -->
         <section id="tab-tracked" class="hidden space-y-6">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-chart-line text-blue-400"></i> Tracked Products Dashboard
-                    </h2>
-                    <p class="text-slate-400 text-sm">Monitored products with automated price history & alert triggers</p>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div class="space-y-1">
+                    <h2 class="text-base font-medium text-ink-primary">Tracked products</h2>
+                    <p class="text-xs text-ink-muted">Automated price history and target drop alerts</p>
                 </div>
-                <button onclick="refreshAllTracked()" id="refresh-all-btn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium rounded-xl border border-slate-700 flex items-center gap-2 transition">
-                    <i class="fa-solid fa-rotate"></i> Refresh All Prices
+                <button onclick="refreshAllTracked()" id="refresh-all-btn" class="h-9 px-3.5 bg-surface-raised hover:bg-surface-hover text-ink-primary text-xs font-medium rounded-lg border border-white/[0.08] flex items-center gap-2 ui-transition btn-press">
+                    <i class="fa-solid fa-rotate text-[11px] text-ink-secondary"></i>
+                    <span>Refresh all</span>
                 </button>
             </div>
 
@@ -207,103 +241,97 @@
     </main>
 
     <!-- Footer with crawlable outgoing links -->
-    <footer class="border-t border-slate-800/80 bg-slate-950/60 px-4 lg:px-8 py-4 mt-auto">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-            <span>Flipkart Price Tracker &amp; Intelligence Dashboard</span>
-            <nav class="flex items-center gap-4">
-                <a href="https://www.flipkart.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Flipkart</a>
-                <a href="https://github.com/srihari797/flipkart-price-tracker" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
-                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+    <footer class="border-t border-white/[0.08] bg-surface-deep px-4 lg:px-8 py-4 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
+            <span>Flipkart Price Tracker</span>
+            <nav class="flex items-center gap-5" aria-label="Footer">
+                <a href="https://www.flipkart.com/" target="_blank" rel="noopener noreferrer" class="hover:text-ink-primary ui-transition">Flipkart</a>
+                <a href="https://github.com/srihari797/flipkart-price-tracker" target="_blank" rel="noopener noreferrer" class="hover:text-ink-primary ui-transition">GitHub</a>
+                <a href="/sitemap.xml" class="hover:text-ink-primary ui-transition">Sitemap</a>
             </nav>
         </div>
     </footer>
 
     <!-- PRICE HISTORY & EMAIL ALERT MODAL -->
-    <div id="history-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
-        <div class="glass-card w-full max-w-4xl rounded-2xl p-6 lg:p-8 space-y-6 shadow-2xl relative border border-slate-700/80 max-h-[90vh] overflow-y-auto custom-scrollbar">
+    <div id="history-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="surface-card w-full max-w-4xl rounded-2xl p-6 space-y-5 relative border border-white/[0.1] max-h-[90vh] overflow-y-auto custom-scrollbar">
             <!-- Modal Header -->
             <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <img id="modal-img" src="" class="w-16 h-16 object-contain bg-slate-900 p-2 rounded-xl border border-slate-800" alt="">
-                    <div>
-                        <h3 id="modal-title" class="text-lg font-bold text-white line-clamp-1">Product Title</h3>
-                        <p id="modal-subtitle" class="text-xs text-slate-400 mt-0.5">Price History & Instant Drop Alerts</p>
+                    <img id="modal-img" src="" class="w-14 h-14 object-contain bg-surface-deep p-2 rounded-lg border border-white/[0.08] shrink-0" alt="">
+                    <div class="space-y-0.5">
+                        <h3 id="modal-title" class="text-base font-medium text-ink-primary line-clamp-1">Product title</h3>
+                        <p id="modal-subtitle" class="text-xs text-ink-muted">Price history and email drop alerts</p>
                     </div>
                 </div>
-                <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
+                <button onclick="closeModal()" aria-label="Close" class="w-8 h-8 rounded-lg bg-surface-raised hover:bg-surface-hover text-ink-secondary hover:text-ink-primary border border-white/[0.08] flex items-center justify-center ui-transition btn-press shrink-0">
+                    <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
             </div>
 
             <!-- Price Metrics Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-900/90 p-4 rounded-xl border border-slate-800">
-                <div>
-                    <span class="text-xs text-slate-400 uppercase tracking-wider">Current Price</span>
-                    <p id="modal-curr-price" class="text-xl font-bold text-blue-400">₹0</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 surface-panel p-4 rounded-xl">
+                <div class="space-y-1">
+                    <span class="text-xs text-ink-muted">Current</span>
+                    <p id="modal-curr-price" class="text-lg font-medium font-mono tabular text-ink-primary">₹0</p>
                 </div>
-                <div>
-                    <span class="text-xs text-slate-400 uppercase tracking-wider">Lowest Price</span>
-                    <p id="modal-min-price" class="text-xl font-bold text-emerald-400">₹0</p>
+                <div class="space-y-1">
+                    <span class="text-xs text-ink-muted">Lowest</span>
+                    <p id="modal-min-price" class="text-lg font-medium font-mono tabular text-signal-down">₹0</p>
                 </div>
-                <div>
-                    <span class="text-xs text-slate-400 uppercase tracking-wider">Highest Price</span>
-                    <p id="modal-max-price" class="text-xl font-bold text-rose-400">₹0</p>
+                <div class="space-y-1">
+                    <span class="text-xs text-ink-muted">Highest</span>
+                    <p id="modal-max-price" class="text-lg font-medium font-mono tabular text-signal-up">₹0</p>
                 </div>
-                <div>
-                    <span class="text-xs text-slate-400 uppercase tracking-wider">Average Price</span>
-                    <p id="modal-avg-price" class="text-xl font-bold text-slate-300">₹0</p>
+                <div class="space-y-1">
+                    <span class="text-xs text-ink-muted">Average</span>
+                    <p id="modal-avg-price" class="text-lg font-medium font-mono tabular text-ink-secondary">₹0</p>
                 </div>
             </div>
 
             <!-- Chart Canvas -->
-            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 space-y-3">
+            <div class="surface-panel p-4 rounded-xl space-y-3">
                 <div class="flex items-center justify-between">
-                    <h4 class="text-sm font-semibold text-slate-300 flex items-center gap-2">
-                        <i class="fa-solid fa-chart-area text-blue-400"></i> Price Timeline Chart
-                    </h4>
-                    <span class="text-xs text-slate-400">Updated Live</span>
+                    <h4 class="text-xs font-medium text-ink-secondary">Price history</h4>
+                    <span class="text-xs font-mono text-ink-muted">INR</span>
                 </div>
-                <div class="h-64 sm:h-80 w-full">
+                <div class="h-64 sm:h-72 w-full">
                     <canvas id="priceChart"></canvas>
                 </div>
             </div>
 
             <!-- Target Price & Email Alert Setting -->
-            <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 space-y-4">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-envelope-circle-check"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-semibold text-white">Price Drop Email Alert</h4>
-                            <p class="text-xs text-slate-400">We'll email you immediately when the price drops to or below your target</p>
-                        </div>
+            <div class="surface-panel p-5 rounded-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <h4 class="text-sm font-medium text-ink-primary">Price drop email alert</h4>
+                        <p class="text-xs text-ink-muted">Receive an email when the price reaches or drops below your target</p>
                     </div>
-                    <button onclick="sendTestEmail()" id="modal-test-email-btn" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs rounded-lg border border-slate-700 flex items-center gap-1.5 transition">
-                        <i class="fa-solid fa-paper-plane text-blue-400"></i> Test Email Alert
+                    <button onclick="sendTestEmail()" id="modal-test-email-btn" class="h-8 px-3 bg-surface-raised hover:bg-surface-hover text-ink-primary font-medium text-xs rounded-lg border border-white/[0.08] flex items-center gap-1.5 ui-transition btn-press">
+                        <i class="fa-solid fa-paper-plane text-[10px] text-ink-secondary"></i>
+                        <span>Send test email</span>
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="relative">
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Expected Target Price (₹)</label>
+                    <div>
+                        <label for="modal-target-input" class="block text-xs text-ink-muted mb-1.5">Target price (₹)</label>
                         <div class="relative">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">₹</span>
-                            <input id="modal-target-input" type="number" placeholder="Target Price (e.g. 75000)" class="w-full bg-slate-950 border border-slate-700 rounded-lg pl-7 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono">₹</span>
+                            <input id="modal-target-input" type="number" placeholder="75000" class="w-full h-10 bg-surface-card border border-white/[0.08] focus:border-accent rounded-lg pl-7 pr-3 text-sm font-mono tabular text-ink-primary placeholder-ink-muted outline-none ui-transition">
                         </div>
                     </div>
-                    <div class="relative">
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Your Email Address</label>
+                    <div>
+                        <label for="modal-email-input" class="block text-xs text-ink-muted mb-1.5">Email address</label>
                         <div class="relative">
-                            <i class="fa-solid fa-at absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input id="modal-email-input" type="email" placeholder="your.name@gmail.com" class="w-full bg-slate-950 border border-slate-700 rounded-lg pl-8 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted text-[11px]"></i>
+                            <input id="modal-email-input" type="email" placeholder="name@example.com" class="w-full h-10 bg-surface-card border border-white/[0.08] focus:border-accent rounded-lg pl-8 pr-3 text-sm text-ink-primary placeholder-ink-muted outline-none ui-transition">
                         </div>
                     </div>
                 </div>
 
-                <button id="modal-save-target-btn" onclick="saveTargetPrice()" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-bell"></i> Save Alert Preferences
+                <button id="modal-save-target-btn" onclick="saveTargetPrice()" class="w-full h-10 bg-ink-primary hover:bg-white text-surface-deep font-medium text-sm rounded-lg ui-transition btn-press flex items-center justify-center gap-2">
+                    <span>Save alert preferences</span>
                 </button>
             </div>
         </div>
@@ -333,13 +361,13 @@
             if (tab === 'search') {
                 searchTab.classList.remove('hidden');
                 trackedTab.classList.add('hidden');
-                searchBtn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center gap-2";
-                trackedBtn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2";
+                searchBtn.className = "px-3.5 h-8 rounded-[6px] text-xs font-medium ui-transition btn-press bg-surface-raised text-ink-primary border border-white/[0.08] flex items-center gap-2";
+                trackedBtn.className = "px-3.5 h-8 rounded-[6px] text-xs font-medium ui-transition btn-press text-ink-secondary hover:text-ink-primary border border-transparent flex items-center gap-2";
             } else {
                 searchTab.classList.add('hidden');
                 trackedTab.classList.remove('hidden');
-                searchBtn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2";
-                trackedBtn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-blue-600 text-white shadow-md flex items-center gap-2";
+                searchBtn.className = "px-3.5 h-8 rounded-[6px] text-xs font-medium ui-transition btn-press text-ink-secondary hover:text-ink-primary border border-transparent flex items-center gap-2";
+                trackedBtn.className = "px-3.5 h-8 rounded-[6px] text-xs font-medium ui-transition btn-press bg-surface-raised text-ink-primary border border-white/[0.08] flex items-center gap-2";
                 fetchTrackedProducts();
             }
         }
@@ -348,11 +376,10 @@
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             
-            const bgColor = type === 'success' ? 'bg-emerald-600' : (type === 'error' ? 'bg-rose-600' : 'bg-blue-600');
-            const icon = type === 'success' ? 'fa-check-circle' : (type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle');
+            const dotColor = type === 'success' ? 'bg-signal-down' : (type === 'error' ? 'bg-signal-up' : 'bg-accent');
 
-            toast.className = `pointer-events-auto ${bgColor} text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 max-w-md`;
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            toast.className = `pointer-events-auto bg-surface-raised text-ink-primary border border-white/[0.12] px-4 py-2.5 rounded-lg flex items-center gap-2.5 text-xs font-medium ui-transition transform translate-y-2 opacity-0 max-w-md`;
+            toast.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotColor} shrink-0"></span><span>${message}</span>`;
             
             container.appendChild(toast);
 
@@ -393,21 +420,19 @@
 
                 if (data.success && data.results.length > 0) {
                     renderSearchResults(data.results);
-                    showToast(`Found ${data.results.length} products on Flipkart!`);
+                    showToast(`Found ${data.results.length} products on Flipkart`);
                 } else {
                     container.innerHTML = `
-                        <div class="glass-card rounded-2xl p-12 text-center space-y-3">
-                            <div class="w-16 h-16 bg-slate-800 text-rose-400 rounded-full flex items-center justify-center mx-auto text-2xl">
-                                <i class="fa-solid fa-magnifying-glass-minus"></i>
-                            </div>
-                            <h3 class="text-lg font-semibold text-slate-200">No Products Found</h3>
-                            <p class="text-slate-400 text-sm">Try searching for broader keywords like "iPhone", "Laptop", or "Headphones".</p>
+                        <div class="surface-card rounded-xl p-12 text-center space-y-2">
+                            <i class="fa-solid fa-magnifying-glass text-ink-muted text-lg mb-1"></i>
+                            <h3 class="text-sm font-medium text-ink-primary">No products found</h3>
+                            <p class="text-xs text-ink-muted">Try broader keywords like iPhone, Laptop, or Headphones</p>
                         </div>
                     `;
                 }
             } catch (err) {
                 loader.classList.add('hidden');
-                showToast('Failed to scrape Flipkart results. Check server logs.', 'error');
+                showToast('Could not fetch Flipkart results', 'error');
             }
         }
 
@@ -415,43 +440,43 @@
             const container = document.getElementById('search-results-container');
             
             const html = `
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     ${results.map((item, idx) => {
                         const isAlreadyTracked = trackedProducts.some(tp => tp.product_url === item.link);
                         return `
-                            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-blue-500/40 transition-all duration-300 group">
+                            <div class="surface-card rounded-xl p-4 flex flex-col justify-between hover:border-white/[0.16] ui-transition">
                                 <div class="space-y-4">
-                                    <div class="relative bg-slate-900 rounded-xl p-4 h-48 flex items-center justify-center border border-slate-800/80 overflow-hidden">
-                                        <img src="${item.img_url}" alt="${item.title}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
-                                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-blue-600/90 backdrop-blur-md text-white font-bold text-xs rounded-lg flex items-center gap-1 shadow-md">
-                                            <i class="fa-solid fa-star text-amber-300 text-[10px]"></i> ${item.rating}
+                                    <div class="relative bg-surface-deep rounded-lg p-4 h-48 flex items-center justify-center border border-white/[0.06] overflow-hidden">
+                                        <img src="${item.img_url}" alt="${item.title}" class="max-h-full max-w-full object-contain">
+                                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-surface-raised border border-white/[0.08] text-ink-primary font-mono tabular text-[11px] rounded flex items-center gap-1">
+                                            <i class="fa-solid fa-star text-signal-warn text-[9px]"></i>${item.rating}
                                         </span>
                                         ${item.discount > 0 ? `
-                                            <span class="absolute top-3 right-3 px-2.5 py-1 bg-emerald-500/90 text-slate-950 font-extrabold text-xs rounded-lg shadow-md">
-                                                ${item.discount}% OFF
+                                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-surface-raised border border-white/[0.08] text-signal-down font-mono tabular font-medium text-[11px] rounded">
+                                                -${item.discount}%
                                             </span>
                                         ` : ''}
                                     </div>
 
-                                    <div>
-                                        <h4 class="font-semibold text-slate-100 text-sm line-clamp-2 leading-snug group-hover:text-blue-400 transition" title="${item.title}">
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium text-ink-primary text-sm line-clamp-2 leading-snug" title="${item.title}">
                                             ${item.title}
                                         </h4>
-                                        <div class="mt-3 flex items-baseline gap-2">
-                                            <span class="text-2xl font-black text-white">₹${item.current_price.toLocaleString('en-IN')}</span>
-                                            ${item.mrp > item.current_price ? `<span class="text-xs text-slate-500 line-through font-medium">₹${item.mrp.toLocaleString('en-IN')}</span>` : ''}
+                                        <div class="flex items-baseline gap-2">
+                                            <span class="text-xl font-medium font-mono tabular text-ink-primary">₹${item.current_price.toLocaleString('en-IN')}</span>
+                                            ${item.mrp > item.current_price ? `<span class="text-xs font-mono tabular text-ink-muted line-through">₹${item.mrp.toLocaleString('en-IN')}</span>` : ''}
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-2">
+                                <div class="mt-4 pt-3.5 border-t border-white/[0.06] flex items-center gap-2">
                                     <button onclick='trackProduct(${JSON.stringify(item).replace(/'/g, "&apos;")})' 
-                                        class="${isAlreadyTracked ? 'bg-slate-800 text-slate-400 border border-slate-700 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/20'} flex-1 font-semibold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-2 transition">
-                                        <i class="fa-solid ${isAlreadyTracked ? 'fa-check text-emerald-400' : 'fa-plus'}"></i>
-                                        ${isAlreadyTracked ? 'Tracking Active' : 'Track Product'}
+                                        class="${isAlreadyTracked ? 'bg-surface-raised text-ink-muted border border-white/[0.06] cursor-default' : 'bg-accent hover:bg-accent-hover text-white'} flex-1 font-medium text-xs h-9 px-3 rounded-lg flex items-center justify-center gap-1.5 ui-transition btn-press">
+                                        <i class="fa-solid ${isAlreadyTracked ? 'fa-check text-signal-down' : 'fa-plus'} text-[10px]"></i>
+                                        <span>${isAlreadyTracked ? 'Tracking' : 'Track product'}</span>
                                     </button>
-                                    <a href="${item.link}" target="_blank" class="p-3 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white rounded-xl border border-slate-800 transition" title="View on Flipkart">
-                                        <i class="fa-solid fa-external-link"></i>
+                                    <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-surface-raised hover:bg-surface-hover text-ink-secondary hover:text-ink-primary rounded-lg border border-white/[0.08] flex items-center justify-center ui-transition" title="Open on Flipkart">
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                                     </a>
                                 </div>
                             </div>
@@ -481,7 +506,7 @@
             document.getElementById('stat-total-tracked').innerText = trackedProducts.length;
 
             const drops = trackedProducts.filter(p => p.current_price < p.avg_price).length;
-            document.getElementById('stat-drops-count').innerText = `${drops} Products`;
+            document.getElementById('stat-drops-count').innerText = `${drops}`;
         }
 
         function renderTrackedProducts() {
@@ -489,13 +514,11 @@
             
             if (trackedProducts.length === 0) {
                 container.innerHTML = `
-                    <div class="glass-card rounded-2xl p-12 text-center space-y-4">
-                        <div class="w-16 h-16 bg-slate-800 text-slate-500 rounded-full flex items-center justify-center mx-auto text-2xl">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-                        <h3 class="text-lg font-semibold text-slate-200">No Tracked Products Yet</h3>
-                        <p class="text-slate-400 text-sm max-w-md mx-auto">Switch to the Search tab above to search Flipkart and start tracking price history for any product.</p>
-                        <button onclick="switchTab('search')" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm rounded-xl transition">
+                    <div class="surface-card rounded-xl p-12 text-center space-y-3">
+                        <i class="fa-solid fa-chart-line text-ink-muted text-lg"></i>
+                        <h3 class="text-sm font-medium text-ink-primary">No tracked products yet</h3>
+                        <p class="text-xs text-ink-muted max-w-sm mx-auto">Switch to Search to add Flipkart products and begin recording price history</p>
+                        <button onclick="switchTab('search')" class="mt-1 h-9 px-4 bg-surface-raised hover:bg-surface-hover text-ink-primary font-medium text-xs rounded-lg border border-white/[0.08] ui-transition btn-press">
                             Go to Search
                         </button>
                     </div>
@@ -504,61 +527,63 @@
             }
 
             const html = `
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     ${trackedProducts.map(p => {
                         const isPriceDrop = p.current_price < p.avg_price;
                         const meetsTarget = p.target_price && p.current_price <= p.target_price;
 
                         return `
-                            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-blue-500/40 transition-all duration-300 space-y-4">
+                            <div class="surface-card rounded-xl p-4 flex flex-col justify-between hover:border-white/[0.16] ui-transition space-y-4">
                                 <div class="space-y-4">
-                                    <div class="relative bg-slate-900 rounded-xl p-4 h-44 flex items-center justify-center border border-slate-800/80">
+                                    <div class="relative bg-surface-deep rounded-lg p-4 h-44 flex items-center justify-center border border-white/[0.06]">
                                         <img src="${p.image_url}" alt="${p.title}" class="max-h-full max-w-full object-contain">
                                         
                                         ${meetsTarget ? `
-                                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 text-slate-950 font-extrabold text-xs rounded-lg shadow-md flex items-center gap-1 animate-bounce">
-                                                <i class="fa-solid fa-bell"></i> Target Hit!
+                                            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-surface-raised border border-signal-warn/40 text-signal-warn font-medium text-[11px] rounded">
+                                                Target reached
                                             </span>
                                         ` : (isPriceDrop ? `
-                                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-emerald-500 text-slate-950 font-extrabold text-xs rounded-lg shadow-md flex items-center gap-1">
-                                                <i class="fa-solid fa-arrow-down"></i> Price Drop!
+                                            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-surface-raised border border-signal-down/40 text-signal-down font-medium text-[11px] rounded">
+                                                Below average
                                             </span>
                                         ` : '')}
 
-                                        <button onclick="untrackProduct(${p.id})" class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-slate-950/70 hover:bg-rose-600 text-slate-400 hover:text-white flex items-center justify-center transition" title="Untrack Product">
-                                            <i class="fa-solid fa-trash-can text-xs"></i>
+                                        <button onclick="untrackProduct(${p.id})" aria-label="Remove product" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-md bg-surface-raised hover:bg-signal-up/20 text-ink-muted hover:text-signal-up border border-white/[0.08] flex items-center justify-center ui-transition" title="Remove">
+                                            <i class="fa-solid fa-trash-can text-[10px]"></i>
                                         </button>
                                     </div>
 
-                                    <div>
-                                        <h4 class="font-semibold text-slate-100 text-sm line-clamp-2 leading-snug" title="${p.title}">
+                                    <div class="space-y-3">
+                                        <h4 class="font-medium text-ink-primary text-sm line-clamp-2 leading-snug" title="${p.title}">
                                             ${p.title}
                                         </h4>
                                         
-                                        <div class="mt-3 flex items-baseline justify-between">
+                                        <div class="flex items-baseline justify-between gap-2">
                                             <div>
-                                                <span class="text-xs text-slate-400 block font-medium">Current Price</span>
-                                                <span class="text-2xl font-black text-white">₹${p.current_price.toLocaleString('en-IN')}</span>
+                                                <span class="text-xs text-ink-muted block">Current</span>
+                                                <span class="text-xl font-medium font-mono tabular text-ink-primary">₹${p.current_price.toLocaleString('en-IN')}</span>
                                             </div>
                                             <div class="text-right">
-                                                <span class="text-xs text-slate-400 block font-medium">Lowest 30D</span>
-                                                <span class="text-lg font-bold text-emerald-400">₹${p.min_price.toLocaleString('en-IN')}</span>
+                                                <span class="text-xs text-ink-muted block">Lowest</span>
+                                                <span class="text-sm font-medium font-mono tabular text-signal-down">₹${p.min_price.toLocaleString('en-IN')}</span>
                                             </div>
                                         </div>
 
-                                        <div class="mt-2 px-3 py-2 bg-slate-900/80 rounded-lg border border-slate-800/80 flex items-center justify-between text-xs">
-                                            <span class="text-slate-400">Target Alert: <b class="text-amber-400">₹${(p.target_price || 0).toLocaleString('en-IN')}</b></span>
-                                            <span class="text-slate-400 truncate max-w-[120px]" title="${p.user_email || 'No email set'}">${p.user_email ? '📧 ' + p.user_email : 'No email set'}</span>
+                                        <div class="px-3 py-2 bg-surface-deep rounded-lg border border-white/[0.06] flex items-center justify-between gap-2 text-xs">
+                                            <span class="text-ink-muted">Target <span class="font-mono tabular text-ink-primary">₹${(p.target_price || 0).toLocaleString('en-IN')}</span></span>
+                                            <span class="text-ink-muted truncate max-w-[140px]" title="${p.user_email || 'No email set'}">${p.user_email ? p.user_email : 'No alert email'}</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="pt-4 border-t border-slate-800/80 grid grid-cols-2 gap-2">
-                                    <button onclick="openHistoryModal(${p.id})" class="bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 font-semibold text-xs py-2.5 px-3 rounded-xl border border-blue-500/30 flex items-center justify-center gap-2 transition">
-                                        <i class="fa-solid fa-bell"></i> Alerts & Chart
+                                <div class="pt-3.5 border-t border-white/[0.06] grid grid-cols-2 gap-2">
+                                    <button onclick="openHistoryModal(${p.id})" class="h-9 bg-surface-raised hover:bg-surface-hover text-ink-primary font-medium text-xs px-3 rounded-lg border border-white/[0.08] flex items-center justify-center gap-1.5 ui-transition btn-press">
+                                        <i class="fa-solid fa-chart-line text-[10px] text-ink-secondary"></i>
+                                        <span>Chart &amp; alert</span>
                                     </button>
-                                    <button onclick="refreshSinglePrice(${p.id})" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-2.5 px-3 rounded-xl border border-slate-700 flex items-center justify-center gap-2 transition">
-                                        <i class="fa-solid fa-rotate text-[10px]"></i> Check Live
+                                    <button onclick="refreshSinglePrice(${p.id})" class="h-9 bg-surface-deep hover:bg-surface-raised text-ink-secondary hover:text-ink-primary font-medium text-xs px-3 rounded-lg border border-white/[0.08] flex items-center justify-center gap-1.5 ui-transition btn-press">
+                                        <i class="fa-solid fa-rotate text-[10px]"></i>
+                                        <span>Refresh</span>
                                     </button>
                                 </div>
                             </div>
@@ -760,8 +785,8 @@
 
             const dataPoints = history.map(h => h.price);
 
-            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-            gradient.addColorStop(0, 'rgba(40, 116, 240, 0.4)');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 280);
+            gradient.addColorStop(0, 'rgba(40, 116, 240, 0.16)');
             gradient.addColorStop(1, 'rgba(40, 116, 240, 0.0)');
 
             priceChartInstance = new Chart(ctx, {
@@ -772,15 +797,15 @@
                         label: 'Price (₹)',
                         data: dataPoints,
                         borderColor: '#2874f0',
-                        borderWidth: 3,
+                        borderWidth: 2,
                         backgroundColor: gradient,
                         fill: true,
-                        tension: 0.3,
-                        pointBackgroundColor: '#ffffff',
+                        tension: 0.25,
+                        pointBackgroundColor: '#19191b',
                         pointBorderColor: '#2874f0',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        pointHoverRadius: 7
+                        pointBorderWidth: 1.5,
+                        pointRadius: 3,
+                        pointHoverRadius: 5
                     }]
                 },
                 options: {
@@ -789,28 +814,33 @@
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: '#0f172a',
-                            borderColor: '#334155',
+                            backgroundColor: '#232325',
+                            borderColor: 'rgba(237, 237, 237, 0.12)',
                             borderWidth: 1,
-                            titleFont: { size: 12, weight: 'bold' },
-                            bodyFont: { size: 14, weight: 'bold' },
+                            titleColor: '#a1a1a6',
+                            bodyColor: '#ededed',
+                            padding: 10,
+                            titleFont: { family: 'JetBrains Mono', size: 11, weight: 'normal' },
+                            bodyFont: { family: 'JetBrains Mono', size: 13, weight: '500' },
                             callbacks: {
                                 label: function(context) {
-                                    return ` Price: ₹${context.raw.toLocaleString('en-IN')}`;
+                                    return ` ₹${context.raw.toLocaleString('en-IN')}`;
                                 }
                             }
                         }
                     },
                     scales: {
                         x: {
-                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                            ticks: { color: '#94a3b8', font: { size: 11 } }
+                            grid: { display: false },
+                            border: { color: 'rgba(237, 237, 237, 0.08)' },
+                            ticks: { color: '#85858b', font: { family: 'JetBrains Mono', size: 11 } }
                         },
                         y: {
-                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            grid: { color: 'rgba(237, 237, 237, 0.05)' },
+                            border: { display: false },
                             ticks: {
-                                color: '#94a3b8',
-                                font: { size: 11 },
+                                color: '#85858b',
+                                font: { family: 'JetBrains Mono', size: 11 },
                                 callback: function(value) {
                                     return '₹' + value.toLocaleString('en-IN');
                                 }
