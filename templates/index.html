@@ -260,7 +260,7 @@
             <!-- Modal Header -->
             <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <img id="modal-img" src="" class="w-14 h-14 object-contain bg-surface-deep p-2 rounded-lg border border-white/[0.08] shrink-0" alt="Selected Flipkart product preview">
+                    <img id="modal-img" src="" width="56" height="56" class="w-14 h-14 object-contain bg-surface-deep p-2 rounded-lg border border-white/[0.08] shrink-0" alt="Selected Flipkart product preview">
                     <div class="space-y-0.5">
                         <h3 id="modal-title" class="text-base font-medium text-ink-primary line-clamp-1">Product title</h3>
                         <p id="modal-subtitle" class="text-xs text-ink-muted">Price history and email drop alerts</p>
@@ -449,7 +449,7 @@
                             <div class="surface-card rounded-xl p-4 flex flex-col justify-between hover:border-white/[0.16] ui-transition">
                                 <div class="space-y-4">
                                     <div class="relative bg-surface-deep rounded-lg p-4 h-48 flex items-center justify-center border border-white/[0.06] overflow-hidden">
-                                        <img src="${item.img_url}" alt="${item.title}" class="max-h-full max-w-full object-contain">
+                                        <img src="${item.img_url}" width="192" height="192" alt="${item.title}" class="max-h-full max-w-full object-contain">
                                         <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-surface-raised border border-white/[0.08] text-ink-primary font-mono tabular text-[11px] rounded flex items-center gap-1">
                                             <i class="fa-solid fa-star text-signal-warn text-[9px]"></i>${item.rating}
                                         </span>
@@ -461,9 +461,9 @@
                                     </div>
 
                                     <div class="space-y-2">
-                                        <h4 class="font-medium text-ink-primary text-sm line-clamp-2 leading-snug" title="${item.title}">
+                                        <h3 class="font-medium text-ink-primary text-sm line-clamp-2 leading-snug" title="${item.title}">
                                             ${item.title}
-                                        </h4>
+                                        </h3>
                                         <div class="flex items-baseline gap-2">
                                             <span class="text-xl font-medium font-mono tabular text-ink-primary">₹${item.current_price.toLocaleString('en-IN')}</span>
                                             ${item.mrp > item.current_price ? `<span class="text-xs font-mono tabular text-ink-muted line-through">₹${item.mrp.toLocaleString('en-IN')}</span>` : ''}
@@ -538,7 +538,7 @@
                             <div class="surface-card rounded-xl p-4 flex flex-col justify-between hover:border-white/[0.16] ui-transition space-y-4">
                                 <div class="space-y-4">
                                     <div class="relative bg-surface-deep rounded-lg p-4 h-44 flex items-center justify-center border border-white/[0.06]">
-                                        <img src="${p.image_url}" alt="${p.title}" class="max-h-full max-w-full object-contain">
+                                        <img src="${p.image_url}" width="176" height="176" alt="${p.title}" class="max-h-full max-w-full object-contain">
                                         
                                         ${meetsTarget ? `
                                             <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-surface-raised border border-signal-warn/40 text-signal-warn font-medium text-[11px] rounded">
@@ -556,9 +556,9 @@
                                     </div>
 
                                     <div class="space-y-3">
-                                        <h4 class="font-medium text-ink-primary text-sm line-clamp-2 leading-snug" title="${p.title}">
+                                        <h3 class="font-medium text-ink-primary text-sm line-clamp-2 leading-snug" title="${p.title}">
                                             ${p.title}
-                                        </h4>
+                                        </h3>
                                         
                                         <div class="flex items-baseline justify-between gap-2">
                                             <div>
