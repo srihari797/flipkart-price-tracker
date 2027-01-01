@@ -102,6 +102,55 @@ def get_faq():
         raise HTTPException(status_code=404, detail="Page not found")
     return HTMLResponse(content=html)
 
+@app.get("/about", response_class=HTMLResponse)
+def get_about():
+    html = load_template("about.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
+
+@app.get("/contact", response_class=HTMLResponse)
+def get_contact():
+    html = load_template("contact.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
+
+@app.get("/privacy-policy", response_class=HTMLResponse)
+def get_privacy_policy():
+    html = load_template("privacy-policy.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
+
+@app.get("/terms", response_class=HTMLResponse)
+def get_terms():
+    html = load_template("terms.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
+
+@app.get("/guides", response_class=HTMLResponse)
+def get_guides():
+    html = load_template("guides.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
+
+@app.get("/guides/how-to-track-flipkart-product-prices", response_class=HTMLResponse)
+def get_guide_track_prices():
+    html = load_template("guide-track-prices.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
+
+@app.get("/guides/how-price-history-and-sale-drops-work", response_class=HTMLResponse)
+def get_guide_price_history():
+    html = load_template("guide-price-history.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
+
 @app.get("/googlee69d03e589fa77c4.html", response_class=HTMLResponse)
 def google_site_verification():
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -122,19 +171,29 @@ def google_site_verification():
 
 @app.get("/sitemap.xml")
 def sitemap_xml():
+    base = "https://flipkart-price-tracker-dun.vercel.app"
+    lastmod = "2027-01-01"
+    paths = [
+        "/",
+        "/how-it-works",
+        "/faq",
+        "/about",
+        "/contact",
+        "/privacy-policy",
+        "/terms",
+        "/guides",
+        "/guides/how-to-track-flipkart-product-prices",
+        "/guides/how-price-history-and-sale-drops-work",
+    ]
+    urls_xml = "\n".join(
+        f"  <url>\n    <loc>{base}{p}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>"
+        for p in paths
+    )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        '  <url>\n'
-        '    <loc>https://flipkart-price-tracker-dun.vercel.app/</loc>\n'
-        '  </url>\n'
-        '  <url>\n'
-        '    <loc>https://flipkart-price-tracker-dun.vercel.app/how-it-works</loc>\n'
-        '  </url>\n'
-        '  <url>\n'
-        '    <loc>https://flipkart-price-tracker-dun.vercel.app/faq</loc>\n'
-        '  </url>\n'
-        '</urlset>\n'
+        f"{urls_xml}\n"
+        "</urlset>\n"
     )
     return Response(content=xml, media_type="application/xml")
 

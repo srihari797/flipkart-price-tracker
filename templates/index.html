@@ -238,15 +238,69 @@
             </div>
         </section>
 
+        <!-- SEO & HELPFUL INFORMATION SECTION -->
+        <section class="pt-8 border-t border-white/[0.08] space-y-6" aria-labelledby="about-tracker-heading">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div class="space-y-1.5 max-w-2xl">
+                    <h2 id="about-tracker-heading" class="text-base font-medium text-ink-primary">Track Flipkart prices and spot real drops</h2>
+                    <p class="text-xs text-ink-secondary leading-relaxed">Flipkart Price Tracker monitors live INR prices across Flipkart listings, logs every price check into a historical timeline, and sends instant email alerts when a product reaches your target price.</p>
+                </div>
+                <button type="button" onclick="document.getElementById('search-input').focus(); window.scrollTo({top: 0, behavior: 'smooth'});" class="h-9 px-4 bg-surface-raised hover:bg-surface-hover text-ink-primary text-xs font-medium rounded-lg border border-white/[0.08] ui-transition btn-press shrink-0">
+                    Start tracking
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="surface-card rounded-xl p-5 space-y-1.5">
+                    <h3 class="text-sm font-medium text-ink-primary">Compare against real history</h3>
+                    <p class="text-xs text-ink-secondary leading-relaxed">Check current, lowest, highest, and average prices before buying instead of relying on crossed-out MRPs.</p>
+                </div>
+                <div class="surface-card rounded-xl p-5 space-y-1.5">
+                    <h3 class="text-sm font-medium text-ink-primary">How tracking works</h3>
+                    <p class="text-xs text-ink-secondary leading-relaxed">Search a listing, save it to Tracked, and refresh prices anytime to build your timeline chart. <a href="/how-it-works" class="text-accent hover:text-accent-hover underline underline-offset-2">Learn more</a>.</p>
+                </div>
+                <div class="surface-card rounded-xl p-5 space-y-1.5">
+                    <h3 class="text-sm font-medium text-ink-primary">Targeted email alerts</h3>
+                    <p class="text-xs text-ink-secondary leading-relaxed">Set your expected INR price and get notified by email when a refresh detects a matching drop. <a href="/guides" class="text-accent hover:text-accent-hover underline underline-offset-2">Read guides</a>.</p>
+                </div>
+            </div>
+
+            <div class="surface-card rounded-xl p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-medium text-ink-primary">Quick answers</h3>
+                    <a href="/faq" class="text-xs text-ink-muted hover:text-ink-primary ui-transition">View all FAQs</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="space-y-1">
+                        <p class="font-medium text-ink-primary">Is Flipkart Price Tracker free?</p>
+                        <p class="text-ink-secondary leading-relaxed">Yes, you can search listings, log price history, and set target drop alerts directly from the dashboard.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="font-medium text-ink-primary">How do I verify alerts work?</p>
+                        <p class="text-ink-secondary leading-relaxed">Open any tracked product's Chart &amp; alert modal and click Send test email to confirm delivery.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="font-medium text-ink-primary">Are prices shown in INR?</p>
+                        <p class="text-ink-secondary leading-relaxed">All live prices, history charts, and target thresholds use Indian Rupees (INR).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer with crawlable outgoing links -->
     <footer class="border-t border-white/[0.08] bg-surface-deep px-4 lg:px-8 py-4 mt-auto">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
             <span>Flipkart Price Tracker</span>
-            <nav class="flex items-center gap-5" aria-label="Footer">
+            <nav class="flex flex-wrap items-center gap-4" aria-label="Footer">
                 <a href="/how-it-works" class="hover:text-ink-primary ui-transition">How it works</a>
+                <a href="/guides" class="hover:text-ink-primary ui-transition">Guides</a>
                 <a href="/faq" class="hover:text-ink-primary ui-transition">FAQ</a>
+                <a href="/about" class="hover:text-ink-primary ui-transition">About</a>
+                <a href="/contact" class="hover:text-ink-primary ui-transition">Contact</a>
+                <a href="/privacy-policy" class="hover:text-ink-primary ui-transition">Privacy</a>
+                <a href="/terms" class="hover:text-ink-primary ui-transition">Terms</a>
                 <a href="https://www.flipkart.com/" target="_blank" rel="noopener noreferrer" class="hover:text-ink-primary ui-transition">Flipkart</a>
                 <a href="https://github.com/srihari797/flipkart-price-tracker" target="_blank" rel="noopener noreferrer" class="hover:text-ink-primary ui-transition">GitHub</a>
                 <a href="/sitemap.xml" class="hover:text-ink-primary ui-transition">Sitemap</a>
