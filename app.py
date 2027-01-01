@@ -124,6 +124,24 @@ def robots_txt():
     )
     return Response(content=body, media_type="text/plain")
 
+@app.get("/og-image.png")
+def og_image():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.join(base_dir, "static", "og-image.png"),
+        os.path.join(os.getcwd(), "static", "og-image.png"),
+        "/var/task/static/og-image.png",
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                return Response(
+                    content=f.read(),
+                    media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=86400"},
+                )
+    raise HTTPException(status_code=404, detail="OG image not found")
+
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "service": "Flipkart Price Tracker"}
