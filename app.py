@@ -61,21 +61,24 @@ class TestEmailRequest(BaseModel):
     target_price: Optional[int] = None
     product_url: Optional[str] = None
 
-def load_index_html():
+def load_template(filename: str):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     candidates = [
-        os.path.join(base_dir, "templates", "index.html"),
-        os.path.join(base_dir, "api", "templates", "index.html"),
-        os.path.join(os.getcwd(), "templates", "index.html"),
-        os.path.join(os.getcwd(), "api", "templates", "index.html"),
-        "/var/task/templates/index.html",
-        "/var/task/api/templates/index.html"
+        os.path.join(base_dir, "templates", filename),
+        os.path.join(base_dir, "api", "templates", filename),
+        os.path.join(os.getcwd(), "templates", filename),
+        os.path.join(os.getcwd(), "api", "templates", filename),
+        f"/var/task/templates/{filename}",
+        f"/var/task/api/templates/{filename}",
     ]
     for p in candidates:
         if os.path.exists(p):
             with open(p, "r", encoding="utf-8") as f:
                 return f.read()
-    return "<h1>Flipkart Scraper & Price Tracker UI</h1>"
+    return None
+
+def load_index_html():
+    return load_template("index.html") or "<h1>Flipkart Scraper & Price Tracker UI</h1>"
 
 @app.get("/", response_class=HTMLResponse)
 @app.get("/api/index.py", response_class=HTMLResponse)
@@ -84,6 +87,20 @@ def load_index_html():
 @app.get("/api/", response_class=HTMLResponse)
 def get_dashboard():
     return HTMLResponse(content=load_index_html())
+
+@app.get("/how-it-works", response_class=HTMLResponse)
+def get_how_it_works():
+    html = load_template("how-it-works.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
+
+@app.get("/faq", response_class=HTMLResponse)
+def get_faq():
+    html = load_template("faq.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="Page not found")
+    return HTMLResponse(content=html)
 
 @app.get("/googlee69d03e589fa77c4.html", response_class=HTMLResponse)
 def google_site_verification():
@@ -110,6 +127,12 @@ def sitemap_xml():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         '  <url>\n'
         '    <loc>https://flipkart-price-tracker-dun.vercel.app/</loc>\n'
+        '  </url>\n'
+        '  <url>\n'
+        '    <loc>https://flipkart-price-tracker-dun.vercel.app/how-it-works</loc>\n'
+        '  </url>\n'
+        '  <url>\n'
+        '    <loc>https://flipkart-price-tracker-dun.vercel.app/faq</loc>\n'
         '  </url>\n'
         '</urlset>\n'
     )
